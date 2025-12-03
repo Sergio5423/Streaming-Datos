@@ -1,0 +1,6 @@
+.venv/
+gcp_service_account.json
+data/
+checkpoints/
+ivy2/
+log4j.properties

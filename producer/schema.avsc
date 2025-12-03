@@ -1,0 +1,15 @@
+{
+  "type": "record",
+  "name": "StockRecord",
+  "fields": [
+    {"name": "Date", "type": "string"},
+    {"name": "Ticker", "type": "string"},
+    {"name": "Open", "type": "double"},
+    {"name": "High", "type": "double"},
+    {"name": "Low", "type": "double"},
+    {"name": "Close", "type": "double"},
+    {"name": "Volume", "type": "double"},
+    {"name": "Dividends", "type": "double"},
+    {"name": "Stock_Splits", "type": "double"}
+  ]
+}

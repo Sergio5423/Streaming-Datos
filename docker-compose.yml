@@ -1,0 +1,56 @@
+services:
+  # Zookeeper
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+
+  # Kafka
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENERS: PLAINTEXT://:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+  # Spark Master
+  spark:
+    image: apache/spark:3.5.1
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+    environment:
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/gcp_service_account.json
+      - PROJECT_ID=business-intelligence-478717
+    volumes:
+      - ./app:/app
+      - ./checkpoints:/tmp/checkpoints
+      - ./ivy2:/home/spark/.ivy2
+    ports:
+      - "7077:7077"
+      - "8080:8080"
+
+  # Spark Worker
+  spark-worker:
+    image: apache/spark:3.5.1
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark:7077
+    depends_on:
+      - spark
+
+  # Producer Python
+  producer:
+    image: python:3.10
+    volumes:
+      - ./data:/data
+      - ./producer:/producer
+    working_dir: /producer
+    command: python producer.py
+    depends_on:
+      - kafka

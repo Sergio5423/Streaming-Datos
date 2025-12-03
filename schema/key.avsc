@@ -1,0 +1,10 @@
+{
+  "fields": [
+    {
+      "name": "event_id",
+      "type": "string"
+    }
+  ],
+  "name": "Key",
+  "type": "record"
+}

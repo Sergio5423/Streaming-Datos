@@ -1,0 +1,45 @@
+{
+  "fields": [
+    {
+      "name": "Date",
+      "type": {
+        "logicalType": "date",
+        "type": "int"
+      }
+    },
+    {
+      "name": "Ticker",
+      "type": "string"
+    },
+    {
+      "name": "Open",
+      "type": "double"
+    },
+    {
+      "name": "High",
+      "type": "double"
+    },
+    {
+      "name": "Low",
+      "type": "double"
+    },
+    {
+      "name": "Close",
+      "type": "double"
+    },
+    {
+      "name": "Volume",
+      "type": "double"
+    },
+    {
+      "name": "Dividends",
+      "type": "double"
+    },
+    {
+      "name": "StockSplits",
+      "type": "double"
+    }
+  ],
+  "name": "StockRecord",
+  "type": "record"
+}
