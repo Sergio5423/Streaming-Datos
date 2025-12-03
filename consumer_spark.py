@@ -78,7 +78,7 @@ decoded = raw.select(
 )
 
 
-# 7. ELIMINAMOS LA LÓGICA DE VENTANA. El DataFrame 'decoded' ahora es la fuente de datos.
+# 7. ELIMINAMOS LA LÓGICA DE VENTANA. 
 raw_data_to_save = decoded
 
 

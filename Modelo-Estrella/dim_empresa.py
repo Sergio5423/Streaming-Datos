@@ -18,10 +18,7 @@ TABLE_RAW = "raw_transactions_data"
 SOURCE_TABLE = f"{PROJECT_ID}.{DATASET_RAW}.{TABLE_RAW}"
 
 # 3. CONFIGURACIÓN DE AUTENTICACIÓN PARA GEMINI (REQUERIDO PARA ENRIQUECIMIENTO)
-# ----------------------------------------------------------------------------------
-# ¡IMPORTANTE! Reemplaza con tu clave API de Gemini
-# ----------------------------------------------------------------------------------
-GEMINI_API_KEY = "AIzaSyCrQhfwtjTUc3rASEE0n_1b42j7KM7RvuY" # ¡Mantenemos la clave para referencia, pero recuerda NO compartirla!
+GEMINI_API_KEY = ""#Borrado por seguridad
 GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent"
 
 def get_company_name_from_gemini(ticker: str) -> str:
